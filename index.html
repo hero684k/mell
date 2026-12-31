@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#07051a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Меллстрой: Шляпа-Тайкун</title>
+<link rel="icon" type="image/png" href="img/hat.png">
+<link rel="apple-touch-icon" href="img/hat.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div id="defs" aria-hidden="true"></div>
+
+<div id="app">
+
+  <header id="top">
+    <div class="hud lvl">
+      <span class="badge" id="lvlTxt">Ур. 1</span>
+      <div class="xp"><i id="xpFill"></i></div>
+    </div>
+    <div class="hud energy">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+        <defs>
+          <linearGradient id="hypeG" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#ff4d6d"/><stop offset=".55" stop-color="#ffa62b"/><stop offset="1" stop-color="#ffe066"/>
+          </linearGradient>
+        </defs>
+        <path d="M12.6 1.6c.5 2.8-.5 4.6-2 6.2C9 9.5 7 11.4 7 14.2 7 17.8 9.5 20.8 12.7 20.8s5.7-3 5.7-6.6c0-1.4-.5-2.7-1.3-3.8-.2 1.2-.8 2.1-1.8 2.6.6-2.7.2-6-1.6-8.5-.4-.6-1-1.6-1.1-2.9z" fill="url(#hypeG)"/>
+        <path d="M12.5 12.3c1.3 1.3 2.1 2.6 2.1 4.1 0 1.6-1 2.7-2.4 2.7s-2.4-1.1-2.4-2.7c0-1.5 1-2.8 2.7-4.1z" fill="#fff3b0" opacity=".9"/>
+      </svg>
+      <span id="energyTxt">40/40</span>
+      <span id="energyTimer" class="dim"></span>
+      <button id="btnEnergyAd" class="plus" aria-label="energy">+</button>
+    </div>
+  </header>
+
+  <section id="wallet">
+    <div class="coinrow">
+      <span class="coinico" id="hatIco" aria-hidden="true"><img src="img/hat.png" alt=""></span>
+      <span id="coinsTxt">0</span>
+    </div>
+    <div class="rates">
+      <span id="rateTxt" class="rate">+0 /с</span>
+      <button id="btnBoost" class="boostbtn" aria-label="boost">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.6h5.2L9 22l9.6-12h-5.7z" fill="currentColor"/></svg>
+        <span id="boostTxt">×2 Буст</span>
+      </button>
+    </div>
+  </section>
+
+  <main id="boardWrap"><div id="board"></div></main>
+
+  <button id="btnSpawn" class="spawnbtn" aria-label="spawn">
+    <span class="fntico" id="fntIco"></span>
+    <span class="spawninfo">
+      <b id="spawnTxt">Создать Меллстроя</b>
+      <small id="spawnSub">Мем-пушка · дроп 1–2 ур.</small>
+    </span>
+    <span class="autowrap">
+      <span id="autoTxt" class="autotxt">Авто через 18 с</span>
+      <i class="autobar"><i id="autoFill"></i></i>
+    </span>
+  </button>
+
+  <nav id="dock">
+    <button class="dockbtn" id="btnUpg">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.6 18.8 7v6.4L12 17.8 5.2 13.4V7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" opacity=".85"/>
+        <path d="M12 10.2 14.6 12v3.2L12 16.8l-2.6-1.6V12z" fill="currentColor"/>
+        <path d="M12 19.6v2.2M9.4 20.9h5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span id="lblUpg">Улучшения</span>
+    </button>
+    <button class="dockbtn" id="btnChest">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3.6 10.6a8.4 8.4 0 0 1 16.8 0z" fill="currentColor" opacity=".45"/>
+        <rect x="3.2" y="10.4" width="17.6" height="9.8" rx="2.8" fill="currentColor"/>
+        <rect x="3.6" y="10.2" width="16.8" height="2.4" rx="1.2" fill="#fff" opacity=".35"/>
+        <rect x="10.4" y="9.4" width="3.2" height="6" rx="1.4" fill="#22133f"/>
+        <circle cx="12" cy="15.4" r="1.1" fill="currentColor"/>
+      </svg>
+      <span id="lblChest">Сундук</span>
+    </button>
+    <button class="dockbtn" id="btnColl">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 6.4c2.1 0 3.7 1.6 3.7 3.7 0 2.1-1.6 3.8-3.7 3.8s-3.7-1.7-3.7-3.8c0-2.1 1.6-3.7 3.7-3.7z" fill="currentColor"/>
+        <path d="M4.4 20.6c.5-3.9 3.3-6.1 7.6-6.1s7.1 2.2 7.6 6.1z" fill="currentColor" opacity=".85"/>
+        <path d="M12 3.2v2.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        <path d="M6.8 4.5 12 2.3l5.2 2.2" fill="none" stroke="#ffd23f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span id="lblColl">Коллекция</span>
+    </button>
+    <button class="dockbtn" id="btnReb">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19.4 12a7.4 7.4 0 1 1-2.3-5.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M17.8 3.4v3.8h-3.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 8.2l1.3 2.5 2.8.4-2 2 .5 2.8-2.6-1.4-2.6 1.4.5-2.8-2-2 2.8-.4z" fill="currentColor"/>
+      </svg>
+      <span id="lblReb">Ребёрн</span>
+    </button>
+  </nav>
+
+</div>
+
+<div id="toast"></div>
+<div id="modalRoot"></div>
+<div id="devad">Реклама…</div>
+<div id="flash"></div>
+
+<script src="https://yandex.ru/games/sdk/v2"></script>
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/sdk.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
